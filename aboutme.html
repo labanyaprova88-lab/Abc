@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft & Discord Developer | Portfolio</title>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --card-bg: rgba(15, 23, 42, 0.88);
+            --light-primary: #70e000;  
+            --light-cyan: #00f2fe;     
+            --light-blue: #38ef7d;     
+            --light-purple: #c77dff;   
+            --text-main: #ffffff;      
+            --text-sub: #cbd5e1;       
+            --border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-sub);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- GAMING BACKGROUND IMAGE WITH OVERLAY --- */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(to bottom, rgba(10, 14, 23, 0.85), rgba(10, 14, 23, 0.92)),
+                url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            z-index: -1;
+            filter: contrast(110%);
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 242, 254, 0.15);
+            text-align: center;
+            margin: 15px 0;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* --- SCROLL ANIMATION STYLES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Profile Avatar */
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 2px solid var(--light-cyan);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+            margin: 10px auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: var(--light-cyan);
+            animation: floatAvatar 6s ease-in-out infinite;
+        }
+
+        @keyframes floatAvatar {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Main Gradient Animated Title */
+        h1 {
+            background: linear-gradient(90deg, #00f2fe, #4facfe, #00f2fe, #c77dff, #38ef7d, #00f2fe);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: clamp(1.4rem, 5vw, 2.3rem);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+            word-wrap: break-word;
+            animation: gradientMove 6s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        .tagline {
+            color: var(--text-sub);
+            font-size: clamp(0.85rem, 3vw, 1rem);
+            margin-bottom: 25px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .description {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 20px;
+            border-radius: 14px;
+            border-left: 4px solid var(--light-cyan);
+            text-align: left;
+            line-height: 1.6;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        /* Stats Container */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 18px 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: 25px;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.05);
+        }
+
+        .stat-box h2 {
+            background: linear-gradient(90deg, #00f2fe, #c77dff, #00f2fe);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: clamp(1.5rem, 4vw, 2.1rem);
+            font-weight: 800;
+            animation: gradientMove 5s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-box p {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* Like SVG Icon */
+        .like-icon-svg {
+            width: 32px;
+            height: 32px;
+            fill: #00f2fe;
+            filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.9));
+            animation: bounceGlow 2.5s ease-in-out infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes bounceGlow {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-5px) scale(1.15); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: clamp(1rem, 3.5vw, 1.25rem);
+            text-align: left;
+            margin: 35px 0 18px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, #00f2fe, #38ef7d, #00f2fe);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            animation: gradientMove 6s linear infinite;
+        }
+
+        .section-title i {
+            color: var(--light-cyan);
+            -webkit-text-fill-color: initial;
+        }
+
+        .skill-subheading {
+            color: var(--light-cyan);
+            font-size: 1.1rem;
+            text-align: left;
+            margin: 25px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            text-align: left;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--light-cyan);
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.15);
+        }
+
+        .service-card i {
+            color: var(--light-cyan);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card.discord-card i {
+            color: var(--light-purple);
+        }
+
+        .service-card h3 {
+            color: var(--text-main);
+            font-size: 1rem;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            line-height: 1.4;
+        }
+
+        /* Hire Button */
+        .hire-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #7b2cbf, #5865F2, #9d4edd);
+            color: #ffffff;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 14px;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .hire-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px rgba(199, 125, 255, 0.8);
+        }
+
+        .pricing-info {
+            margin-top: 18px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .pricing-info span {
+            color: var(--light-primary);
+            font-weight: bold;
+        }
+
+        @media (min-width: 600px) {
+            .container {
+                padding: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Overlay -->
+    <div class="bg-overlay"></div>
+
+    <div class="container reveal">
+        <!-- Avatar -->
+        <div class="profile-avatar reveal">
+            <i class="fa-solid fa-cube"></i>
+        </div>
+        
+        <!-- Main Title -->
+        <h1 class="reveal">Minecraft & Discord Developer</h1>
+        <p class="tagline reveal">Custom Server Setup | Bot Integration | Performance & Security</p>
+
+        <!-- About Section -->
+        <div class="description reveal">
+            <p>Welcome! I specialize in full-scale development for both <strong>Minecraft Servers</strong> and <strong>Discord Communities</strong>. Whether you need a lag-free Minecraft network or an advanced Discord server with automated bots, I deliver complete, professional solutions.</p>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-container reveal">
+            <div class="stat-box">
+                <h2>50+</h2>
+                <p>Clients</p>
+            </div>
+            <div class="stat-box">
+                <h2>80%</h2>
+                <p>Satisfied</p>
+            </div>
+            <div class="stat-box">
+                <h2>
+                    <svg class="like-icon-svg" viewBox="0 0 24 24">
+                        <path d="M2 20h2c.55 0 1-.45 1-1v-9c0-.55-.45-1-1-1H2c-.55 0-1 .45-1 1v9c0 .55.45 1 1 1zm20-10c0-.55-.45-1-1-1h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 2 7.58 8.59C7.22 8.95 7 9.45 7 10v8c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
+                    </svg>
+                </h2>
+                <p>Good Service</p>
+            </div>
+        </div>
+
+        <!-- Section Title -->
+        <div class="section-title reveal"><i class="fa-solid fa-code"></i> Specialized Services</div>
+
+        <!-- MINECRAFT SERVICES -->
+        <div class="skill-subheading reveal"><i class="fa-solid fa-cubes"></i> Minecraft Development</div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <i class="fa-solid fa-server"></i>
+                <h3>Server Setup</h3>
+                <p>Custom setup for Survival, BedWars, Skyblock, Lifesteal, Practice, and Proxy networks.</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fa-solid fa-gears"></i>
+                <h3>Plugin Configuration</h3>
+                <p>Expert setup for LuckPerms, EssentialsX, ItemsAdder, Oraxen, and PlaceholderAPI.</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Optimization & Lag Fix</h3>
+                <p>Tuning Paper/Purpur configs, fixing memory leaks, and keeping 20 TPS under heavy load.</p>
+            </div>
+        </div>
+
+        <!-- DISCORD SERVICES -->
+        <div class="skill-subheading reveal" style="color: var(--light-purple);"><i class="fa-brands fa-discord"></i> Discord Server Development</div>
+        <div class="services-grid">
+            <div class="service-card discord-card reveal">
+                <i class="fa-solid fa-sitemap"></i>
+                <h3>Server Architecture</h3>
+                <p>Clean channel layouts, aesthetic category design, permission hierarchy, and custom roles.</p>
+            </div>
+            <div class="service-card discord-card reveal">
+                <i class="fa-solid fa-robot"></i>
+                <h3>Bot Configuration</h3>
+                <p>Setup for Ticket Systems, Verification, Auto-Moderation, Reaction Roles, and Music Bots.</p>
+            </div>
+            <div class="service-card discord-card reveal">
+                <i class="fa-solid fa-link"></i>
+                <h3>Minecraft-Discord Sync</h3>
+                <p>Linking Minecraft chat to Discord, ban sync, live server status bots, and whitelist integration.</p>
+            </div>
+        </div>
+
+        <!-- Hire Me Button -->
+        <div style="margin-top: 40px;" class="reveal">
+            <a href="https://discord.gg/4caWf6hEUk" target="_blank" class="hire-btn">
+                <i class="fa-brands fa-discord"></i> Hire On Discord
+            </a>
+        </div>
+
+        <!-- Pricing Info -->
+        <p class="pricing-info reveal">Available for <span>FREE</span> & <span>PAID</span> Projects</p>
+    </div>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const reveals = document.querySelectorAll(".reveal");
+
+            function checkReveal() {
+                reveals.forEach((el) => {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = el.getBoundingClientRect().top;
+                    const elementVisible = 50;
+
+                    if (elementTop < windowHeight - elementVisible) {
+                        el.classList.add("active");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", checkReveal);
+            checkReveal();
+        });
+    </script>
+</body>
+</html>
